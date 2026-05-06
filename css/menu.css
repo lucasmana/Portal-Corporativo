@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Roboto:wght@100&display=swap');
+* {
+    padding: 0;
+    margin:0;
+    box-sizing: border-box;   
+}
+.escala-fixa {
+  transform: scale(1);
+  transform-origin: top left;
+  position: fixed;
+  width: 100%;
+  z-index: 999;
+}
+body {
+    margin: auto;
+    width: 100%;
+    
+    background-color: #f0f0f0;
+    background: #fefefefd;
+    overflow-x:hidden ;
+}
+.img1 {
+    top: -130px;
+    left:-650px;
+    width: 245px;
+    position: relative;
+}
+.menu {   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(90deg, #3b5eff, #8f31ff);
+    box-shadow: 0 0 20px rgba(111, 0, 255, 0.5);
+    animation: brilhoDegrade 2s infinite alternate;
+}
+.sub-menu{
+    padding: 2.5px;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    display: inline-flex;
+    background: linear-gradient(90deg, #3882f8, #034280);
+}
+.menu_secundario{
+    gap: 40px;
+    margin-left: 55%;
+    list-style-type: none;
+    display: inline-flex;
+    color: #faf7f7;
+    font-family: 'Roboto', 'sans-serif';
+    font-size: 14px;
+    }
+    .menu_secundario a{ 
+        color: #fff;
+        text-decoration: none;
+    }
+    li {
+  list-style: none; /* remove a bolinha padrão da lista */
+  display: flex;
+  align-items: center;
+}
+
+li i {
+  margin-right: 3px;
+  color: #ffffff; /* ou outra cor para o ícone */
+}
+
+.fa-phone-alt{
+transform:rotate(90deg);
+}
+.menu_principal {
+    display: inline-flex;
+    position: absolute;
+    margin-left: 60px;
+    align-items: center;
+    gap: 30px;
+    max-width: 100%; /* <<< previne estouro */
+    list-style-type: none;
+    padding: 20px 5px;
+    flex-wrap: wrap;
+}
+
+/* Links do menu */
+.menu_principal li a {
+    font-family: "Julius Sans One", sans-serif;
+    font-weight: 100;
+    margin: 10px;
+    font-style: normal;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    margin-left: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 4px;
+}
+.menu_principal li a:hover {
+    background-color: #ffffff26;
+    color: #ffdeff;
+}
+
+/* Ícones sociais */
+.icones {
+    display: inline-flex;
+    gap: 10px;
+    margin-left: auto;
+    align-items: center;
+
+
+}
+/* Corrigido o valor inválido */
+.icones a {
+    color: #1d1515;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.icones a:hover {
+    transform: scale(1.2);
+    color: #b90e16;
+}
+.instagram{
+    margin: 9px;
+}
+/* Bolinhas que acompanham a mudança do carrossel */
+.carousel-dots {
+  position: absolute;
+  bottom: 20px; /* distancia do fundo do slider */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+.carousel-dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #f0e1e1;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.carousel-dots .dot.active {
+  background-color: #415ee0; /* cor ativa combinando com seu menu */
+}
+section{
+    padding: 5px;
+    height: 850px;
+    margin-top: -22.5px;
+    margin-left: 0%;
+    width: 100%;
+    border-radius: 0px;
+    background: linear-gradient(80deg, #3b5eff, #183fb3)
+}
+.radio, .Tv {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.radio{ 
+    background: linear-gradient(135deg, #2576a5, #2f77b3);    
+    max-width: 605px;
+    margin-top: -319px;
+    left: -335px;
+    height: 300px;
+    justify-content: center;
+    position: relative;    
+    box-shadow: 0 0 18px rgba(14, 10, 12, 0.2); 
+}
+.radio a{
+    font-family: 'Roboto', 'sans-serif';
+    font-size: 50px;
+    text-decoration: none;
+    display:inline;
+    position: relative;
+    top:30px;
+    left: 5px;
+    color: #fff;  
+}
+
+.Tv {
+    background: #607d8b;
+    max-width: 600px;
+    left: 338px;
+    margin-top: 30px;
+    height: 300px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Alinha do topo */
+    align-items: flex-start;
+    padding: 25px; /* Cria espaço interno */
+    gap: 36px; /* Espaço entre <a> e .aovivo */
+     box-shadow: 0 0 18px rgba(14, 10, 12, 0.2); /* Brilho suave */
+}
+.Tv a {
+    position: relative;
+    left: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 50px;
+    text-decoration: none;
+    color: #fff;
+    display: inline-block;
+    padding-top: 10px;
+}
+.Tv .aovivo {
+    font-size: 27px;
+    color: #fff;
+    padding-left: 60px; /* Remove margem lateral */
+   margin-top: -77px;   
+}
+ .play{
+    margin-left: 13px;
+    padding-top: 20px;
+     transition: filter 0.3s ease;
+}
+.Tv .aovivo:hover{
+    color: #524040;
+}
+.Tv .programaçao1 {
+    margin-top: -95px;
+    font-size: 27px;
+    margin-left: 60px; 
+}
+.imgprogramaçao{
+position: relative;
+top: -15px;
+margin-left: 14px;
+}
+.programaçao1:hover {
+color: #524848;
+}  
+.ant{
+margin-top: -17px;
+margin-left: 14px;
+}
+.Tv .antena{
+  font-size: 27px;  
+  margin-left: 60px;
+  margin-top:-79px ;
+}
+.Tv .antena:hover{
+  color: #524848;
+}
+
+
+
+.radio .ouça{
+position: relative;
+top: 130px;
+left:-315px;
+}
+.radio .ouçaradio{
+    font-size: 27px;
+    position:relative; 
+    top: 123px;
+    left: -305px;
+}
+.ouçaradio:hover{
+    color: #434040;
+}
+.radio .programacao2{
+position: relative;
+top:180px;
+left: -500px;
+}
+.radio .programas{
+    font-size: 27px;
+    position :relative;
+    top: 135px;
+    left:-140px;
+}
+.programas:hover{
+    color: #555555;
+}
+/* Animação do brilho */
+@keyframes brilhoRadio {
+    0% {
+        box-shadow: 0 0 10px rgba(36, 112, 156, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(36, 112, 156, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(36, 112, 156, 0.3);
+    }
+}

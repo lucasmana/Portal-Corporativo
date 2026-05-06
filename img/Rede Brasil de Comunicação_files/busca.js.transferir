@@ -1,0 +1,52 @@
+const apiKey = 'AIzaSyBKm6f_txsLWbRqGlICjUkYLSaxff-xjeg';
+const canalPrincipal = 'UCubxEhRi56_V4_eTzzcFwkA';
+const canalEventos = 'UCaOQuzLebkLp0FgGYh6tyKA';
+const maxResults = 30;
+
+// Variáveis únicas para os vídeos (4 de cada canal)
+let videoPrincipal1, videoPrincipal2, videoPrincipal3, videoPrincipal4;
+let videoEvento1, videoEvento2, videoEvento3, videoEvento4;
+
+async function buscarVideos(canalId, limite) {
+  const url = `https://www.googleapis.com/youtube/v3/search?key=${apiKey}&channelId=${canalId}&part=snippet,id&order=date&maxResults=${maxResults}`;
+  const res = await fetch(url);
+  const data = await res.json();
+
+  const videos = [];
+
+  for (let item of data.items) {
+    if (item.id.kind === 'youtube#video' && item.id.videoId) {
+      videos.push({
+        id: item.id.videoId,
+        title: item.snippet.title
+      });
+    }
+    if (videos.length >= limite) break;
+  }
+
+  return videos;
+}
+
+async function armazenarVideos() {
+  try {
+    // Busca os vídeos (limitado a 4)
+    const [videosPrincipais, videosEventos] = await Promise.all([
+      buscarVideos(canalPrincipal, 4),
+      buscarVideos(canalEventos, 4)
+    ]);
+
+    // Atribui cada vídeo a uma variável específica
+    [videoPrincipal1, videoPrincipal2, videoPrincipal3, videoPrincipal4] = videosPrincipais;
+    [videoEvento1, videoEvento2, videoEvento3, videoEvento4] = videosEventos;
+
+    // Apenas para conferência no console (pode remover se quiser)
+    console.log("Vídeos principais:", videoPrincipal1, videoPrincipal2, videoPrincipal3, videoPrincipal4);
+    console.log("Vídeos de eventos:", videoEvento1, videoEvento2, videoEvento3, videoEvento4);
+
+  } catch (err) {
+    console.error('Erro ao carregar vídeos:', err);
+  }
+}
+
+// Chama a função para armazenar os vídeos
+armazenarVideos();

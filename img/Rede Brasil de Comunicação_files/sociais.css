@@ -1,0 +1,73 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;   
+}
+.sociais1 { 
+ max-height: 650px;
+ margin-top: -40px;
+ width: 100%;
+ background: #093d91;
+ } 
+ .imagens{
+    display: flex;
+    gap: 200px;
+    margin-left: 10px;
+ }
+  .imagens, .rbc,.bereia,.news{
+    justify-content: center;
+    margin-left: 22px;
+  }
+.rbc{
+   position: relative;
+   width: 380px; 
+   left :110px;
+   top: -11px;
+} 
+.bereia{
+   position: relative;
+   width: 390px; 
+   left :-2%;
+   top: -10px;
+} 
+
+.news{
+    position: relative;
+    margin-top: -10px;
+   width: 390px; 
+   height: 200px;
+   left :-9.9%;
+
+}
+.botoes{
+   margin-left: 5px;
+   display: flex;
+   gap: 230px;
+   justify-content:center;   
+}
+.botoes i{
+   margin-top: 16px;
+   margin-left: 11px;
+}
+.botoes a{
+   text-decoration: none;
+}
+
+
+.btn1{
+font-family: "Julius Sans One", sans-serif;
+ border-radius: 56px; 
+ 
+ height: 50px;
+ width: 219px;
+ color: #ffffff;
+ background-color: #b1150a;
+ margin-left: 1%;
+ margin-top:10px;
+ 
+}
+
+.btn1:hover{
+   background-color: #71130c;
+}
+

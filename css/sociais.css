@@ -1,0 +1,78 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;   
+}
+.sociais1 { 
+ max-height: 700px;
+ margin-top: -40px;
+ width: 100%;
+ background: #093d91;
+ } .imagens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 160px; /* espaço entre as imagens */
+  padding: 20px;
+  max-width: 100%;
+}
+
+.imagens img {
+  width: 120%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+
+
+/* Garante que o conteúdo fique centralizado na tela */
+body {
+  text-align: center;
+}
+
+
+.imagens-com-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 250px; /* Espaço entre os itens */
+  padding: 20px;
+  
+}
+
+.imagens-com-botoes .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 250px;
+  width: 100%;
+}
+
+.imagens-com-botoes .item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  
+}
+
+/* Botão */
+.btn1 {
+  font-family: "Julius Sans One", sans-serif;
+    text-decoration: none;
+  border-radius: 56px;
+  height: 50px;
+  width: 100%;
+  color: #ffffff;
+  background-color: #b1150a;
+  margin-top: 10px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:8px;
+}
+
+.btn1:hover {
+  background-color: #71130c;
+}
